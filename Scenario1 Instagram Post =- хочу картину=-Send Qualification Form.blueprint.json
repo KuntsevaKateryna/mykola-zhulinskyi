@@ -1,0 +1,270 @@
+{
+    "name": "Scenario1 Instagram Post => хочу картину=>Send Qualification Form",
+    "flow": [
+        {
+            "id": 1,
+            "module": "instagram-business:NewComment",
+            "version": 1,
+            "parameters": {
+                "__IMTHOOK__": 3816292
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 150
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTHOOK__": {
+                            "data": {
+                                "editable": "false"
+                            },
+                            "label": "My New Events webhook"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTHOOK__",
+                        "type": "hook:instagram-business",
+                        "label": "Webhook",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "field",
+                        "type": "text",
+                        "label": "Field"
+                    },
+                    {
+                        "name": "from",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "username",
+                                "type": "text",
+                                "label": "Username"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "From"
+                    },
+                    {
+                        "name": "media",
+                        "spec": [
+                            {
+                                "name": "id",
+                                "type": "text",
+                                "label": "ID"
+                            },
+                            {
+                                "name": "media_product_type",
+                                "type": "text",
+                                "label": "Media Product Type"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Media"
+                    },
+                    {
+                        "name": "id",
+                        "type": "text",
+                        "label": "Comment ID"
+                    },
+                    {
+                        "name": "parent_id",
+                        "type": "text",
+                        "label": "Parent ID"
+                    },
+                    {
+                        "name": "text",
+                        "type": "text",
+                        "label": "Text"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 15,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 150
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 2,
+                            "module": "instagram-business:CreateComment",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": 11445625
+                            },
+                            "filter": {
+                                "name": "цікаво",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{1.text}}",
+                                            "b": "цікаво",
+                                            "o": "text:equal:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "id": "{{1.id}}",
+                                "message": "🎨 Підберемо картину саме для вас!\n\nВідповідайте на кілька запитань — і ми підберемо 3–5 робіт Миколи Жулінського відповідно до вашого простору, смаку та бюджету.\n\n🔗 Форма для персонального підбору:\nhttps://forms.gle/KbQBPiXsYmAZfbsY8\n\nДублюємо посилання в дірект"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 600,
+                                    "y": 0
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "facebook"
+                                            },
+                                            "extra": {
+                                                "data": {
+                                                    "scoped": "true",
+                                                    "connection": "facebook"
+                                                },
+                                                "label": "My1 Facebook connection (Catherina Kuntseva)"
+                                            },
+                                            "label": "My1 Facebook connectionCatherina Kuntseva"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:facebook",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "Comment ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "message",
+                                        "type": "text",
+                                        "label": "Message",
+                                        "required": true
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 20,
+                            "module": "instagram-business:CreateComment",
+                            "version": 1,
+                            "parameters": {
+                                "__IMTCONN__": 11445625
+                            },
+                            "filter": {
+                                "name": "інший коментар",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{1.text}}",
+                                            "b": "цікаво",
+                                            "o": "text:notequal:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "id": "{{1.id}}",
+                                "message": "дякую за Вашу думку!"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 600,
+                                    "y": 300
+                                },
+                                "restore": {
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "facebook"
+                                            },
+                                            "label": "My1 Facebook connectionCatherina Kuntseva"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:facebook",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "id",
+                                        "type": "text",
+                                        "label": "Comment ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "message",
+                                        "type": "text",
+                                        "label": "Message",
+                                        "required": true
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
